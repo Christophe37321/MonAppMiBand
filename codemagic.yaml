@@ -1,0 +1,16 @@
+workflows:
+  ios-workflow:
+    name: iOS Workflow
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Build the app
+        script: |
+          echo "Début de la compilation"
+          # Ici, Codemagic cherchera à compiler votre projet.
+          # Pour l'instant, nous préparons juste le terrain.
+    artifacts:
+      - build/ios/ipa/*.ipa
