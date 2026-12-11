@@ -7,10 +7,12 @@ workflows:
       xcode: latest
       cocoapods: default
     scripts:
+      - name: Generate Xcode Project
+        script: |
+          brew install xcodegen
+          xcodegen generate
       - name: Build the app
         script: |
-          echo "Début de la compilation"
-          # Ici, Codemagic cherchera à compiler votre projet.
-          # Pour l'instant, nous préparons juste le terrain.
+          xcodebuild -project MonAppMiBand.xcodeproj -scheme MonAppMiBand -sdk iphoneos -configuration Release -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO
     artifacts:
       - build/ios/ipa/*.ipa
