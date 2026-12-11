@@ -9,6 +9,7 @@ targets:
     platform: iOS
     sources: 
       - ContentView.swift
+      - MonAppMiBandApp.swift
     settings:
       base:
         INFOPLIST_FILE: Info.plist
