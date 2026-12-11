@@ -1,0 +1,14 @@
+name: MonAppMiBand
+options:
+  bundleIdPrefix: com.christophe
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  MonAppMiBand:
+    type: application
+    platform: iOS
+    sources: [ContentView.swift]
+    settings:
+      base:
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.christophe.MonAppMiBand
