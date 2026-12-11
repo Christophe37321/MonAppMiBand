@@ -7,8 +7,12 @@ targets:
   MonAppMiBand:
     type: application
     platform: iOS
-    sources: [ContentView.swift]
+    sources: 
+      - ContentView.swift
     settings:
       base:
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_FILE: Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.christophe.MonAppMiBand
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        DEVELOPMENT_TEAM: ""
