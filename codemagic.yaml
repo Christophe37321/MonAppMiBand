@@ -10,8 +10,10 @@ workflows:
         script: |
           brew install xcodegen
           xcodegen generate
+
       - name: Build the app (unsigned)
         script: |
+          mkdir -p /tmp/xcodebuild_logs
           xcodebuild \
             -project MonAppMiBand.xcodeproj \
             -scheme MonAppMiBand \
@@ -20,7 +22,22 @@ workflows:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            build 2>&1 | tee /tmp/xcodebuild_logs/build.log
+
+      - name: Package unsigned IPA
+        script: |
+          APP_PATH=$(find "$HOME/Library/Developer/Xcode/DerivedData" -name "MonAppMiBand.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "ERREUR : MonAppMiBand.app introuvable"
+            exit 1
+          fi
+          rm -rf /tmp/ipa
+          mkdir -p /tmp/ipa/Payload
+          cp -R "$APP_PATH" /tmp/ipa/Payload/
+          cd /tmp/ipa
+          zip -r MonAppMiBand.ipa Payload
+
     artifacts:
+      - /tmp/ipa/MonAppMiBand.ipa
       - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
       - /tmp/xcodebuild_logs/*.log
