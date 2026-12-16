@@ -20,6 +20,15 @@
     <string>1</string>
     <key>LSRequiresIPhoneOS</key>
     <true/>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Cette application utilise le Bluetooth pour communiquer avec votre Mi Band 3.</string>
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>Cette application utilise le Bluetooth pour communiquer avec votre Mi Band 3.</string>
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>bluetooth-le</string>
+        <string>arm64</string>
+    </array>
     <key>UILaunchScreen</key>
     <dict/>
     <key>UISupportedInterfaceOrientations</key>
