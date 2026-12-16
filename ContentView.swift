@@ -1,22 +1,16 @@
 import SwiftUI
 
 struct ContentView: View {
-    // Variable qui contient le texte affiché dans la zone d'état
-    @State private var etatConnexion: String = "Non connecté"
+    @StateObject private var bluetooth = BluetoothManager()
 
     var body: some View {
-        VStack(spacing: 30) {
-
-            // Titre
+        VStack(spacing: 20) {
             Text("Mon Mi Band 3")
                 .font(.largeTitle)
                 .fontWeight(.bold)
 
-            // Bouton de recherche
             Button(action: {
-                // Pour l'instant, on change juste le texte
-                // Le code Bluetooth viendra plus tard
-                etatConnexion = "Recherche en cours..."
+                bluetooth.startScan()
             }) {
                 Text("Chercher mon bracelet")
                     .font(.headline)
@@ -28,19 +22,34 @@ struct ContentView: View {
             }
             .padding(.horizontal)
 
-            // Zone d'état de la connexion
-            Text(etatConnexion)
+            Text(bluetooth.etat)
                 .font(.body)
                 .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
                 .padding()
                 .frame(maxWidth: .infinity)
                 .background(Color.gray.opacity(0.15))
                 .cornerRadius(12)
                 .padding(.horizontal)
 
+            List(bluetooth.peripherals, id: \.identifier) { peripheral in
+                Button(action: {
+                    bluetooth.connect(peripheral)
+                }) {
+                    HStack {
+                        Text(peripheral.name ?? "Appareil sans nom")
+                        Spacer()
+                        Text(peripheral.identifier.uuidString.prefix(8))
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                }
+            }
+            .listStyle(.plain)
+
             Spacer()
         }
-        .padding(.top, 60)
+        .padding(.top, 50)
     }
 }
 
