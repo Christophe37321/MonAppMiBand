@@ -1,15 +1,18 @@
 name: MonAppMiBand
+
 options:
   bundleIdPrefix: com.christophe
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "15.0"
+
 targets:
   MonAppMiBand:
     type: application
     platform: iOS
-    sources: 
-      - ContentView.swift
+    sources:
       - MonAppMiBandApp.swift
+      - ContentView.swift
+      - BluetoothManager.swift
     settings:
       base:
         INFOPLIST_FILE: Info.plist
@@ -17,3 +20,4 @@ targets:
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGNING_REQUIRED: NO
         DEVELOPMENT_TEAM: ""
+        SWIFT_VERSION: "5.0"
